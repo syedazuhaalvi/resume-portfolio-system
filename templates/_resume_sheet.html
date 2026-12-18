@@ -1,0 +1,68 @@
+{# The printable resume. Used by resume.html. Layout changes with r.template. #}
+<article class="resume-sheet tpl-{{ r.template }}">
+  <header class="rs-header">
+    <h1>{{ r.full_name }}</h1>
+    {% if r.job_title %}<p class="rs-title">{{ r.job_title }}</p>{% endif %}
+    <p class="rs-contact">
+      {% for item in [r.email, r.phone, r.location] if item %}<span>{{ item }}</span>{% endfor %}
+    </p>
+    <p class="rs-contact rs-links">
+      {% if r.linkedin %}<a href="{{ r.linkedin }}">{{ r.linkedin|replace('https://', '')|replace('http://', '') }}</a>{% endif %}
+      {% if r.github %}<a href="{{ r.github }}">{{ r.github|replace('https://', '')|replace('http://', '') }}</a>{% endif %}
+      {% if r.website %}<a href="{{ r.website }}">{{ r.website|replace('https://', '')|replace('http://', '') }}</a>{% endif %}
+    </p>
+  </header>
+
+  <div class="rs-body">
+    {% if r.summary %}
+    <section class="rs-section">
+      <h2>Summary</h2>
+      <p>{{ r.summary }}</p>
+    </section>
+    {% endif %}
+
+    {% if r.skills %}
+    <section class="rs-section">
+      <h2>Skills</h2>
+      <ul class="rs-skills">{% for s in r.skills %}<li>{{ s }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if r.experience %}
+    <section class="rs-section">
+      <h2>Experience</h2>
+      {% for e in r.experience %}
+      <div class="rs-item">
+        <div class="rs-row"><strong>{{ e.role }}{% if e.company %} — {{ e.company }}{% endif %}</strong><span>{{ e.duration }}</span></div>
+        {% if e.details %}<p>{{ e.details }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if r.projects %}
+    <section class="rs-section">
+      <h2>Projects</h2>
+      {% for p in r.projects %}
+      <div class="rs-item">
+        <div class="rs-row"><strong>{{ p.name }}</strong><span>{{ p.tech }}</span></div>
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+        {% if p.link %}<a class="rs-small" href="{{ p.link }}">{{ p.link|replace('https://', '')|replace('http://', '') }}</a>{% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if r.education %}
+    <section class="rs-section">
+      <h2>Education</h2>
+      {% for e in r.education %}
+      <div class="rs-item">
+        <div class="rs-row"><strong>{{ e.degree }}</strong><span>{{ e.year }}</span></div>
+        <p class="rs-small">{{ e.school }}{% if e.score %} · {{ e.score }}{% endif %}</p>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </div>
+</article>

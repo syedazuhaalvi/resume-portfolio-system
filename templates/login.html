@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-side">
+    <h2>Welcome back</h2>
+    <p>Log in to update your resume, switch templates or share your portfolio.</p>
+    <ul class="check-list">
+      <li>Your resume is saved automatically to your account</li>
+      <li>Changes appear on your portfolio instantly</li>
+      <li>Passwords are stored securely (hashed)</li>
+    </ul>
+  </div>
+  <div class="auth-card card">
+    <h1>Login</h1>
+    <p class="muted">Use your email or username.</p>
+    <form method="post" novalidate data-validate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="field">
+        <label for="login">Email or username</label>
+        <input type="text" id="login" name="login" required placeholder="you@example.com" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required placeholder="••••••" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+    <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

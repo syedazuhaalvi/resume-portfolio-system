@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ r.full_name }}{% endblock %}
+{% block content %}
+{% if owner_viewing and not r.is_public %}
+  <div class="alert alert-warning">
+    <span>Your portfolio is <strong>private</strong> — only you can see this page. Turn on sharing in the <a href="{{ url_for('edit_resume') }}">editor</a>.</span>
+  </div>
+{% endif %}
+
+<section class="pf-hero card">
+  <div class="pf-avatar">{% for w in r.full_name.split()[:2] %}{{ w[0]|upper }}{% endfor %}</div>
+  <div class="pf-intro">
+    <h1>{{ r.full_name }}</h1>
+    {% if r.job_title %}<p class="pf-title">{{ r.job_title }}</p>{% endif %}
+    {% if r.location %}<p class="muted">{{ r.location }}</p>{% endif %}
+    {% if r.summary %}<p class="pf-summary">{{ r.summary }}</p>{% endif %}
+    <div class="btn-row">
+      {% if r.email %}<a class="btn btn-primary btn-sm" href="mailto:{{ r.email }}">Contact me</a>{% endif %}
+      {% if r.linkedin %}<a class="btn btn-outline btn-sm" href="{{ r.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if r.github %}<a class="btn btn-outline btn-sm" href="{{ r.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if r.website %}<a class="btn btn-outline btn-sm" href="{{ r.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% if r.skills %}
+<section class="pf-section">
+  <h2>Skills</h2>
+  <div class="chips">{% for s in r.skills %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if r.projects %}
+<section class="pf-section">
+  <h2>Projects</h2>
+  <div class="pf-projects">
+    {% for p in r.projects %}
+    <div class="card pf-project">
+      <h3>{{ p.name }}</h3>
+      {% if p.tech %}<p class="pf-tech">{{ p.tech }}</p>{% endif %}
+      {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+      {% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">View project &rarr;</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<div class="pf-two">
+  {% if r.experience %}
+  <section class="pf-section">
+    <h2>Experience</h2>
+    <ol class="pf-timeline">
+      {% for e in r.experience %}
+      <li>
+        <strong>{{ e.role }}</strong>{% if e.company %} · {{ e.company }}{% endif %}
+        {% if e.duration %}<small class="muted">{{ e.duration }}</small>{% endif %}
+        {% if e.details %}<p>{{ e.details }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if r.education %}
+  <section class="pf-section">
+    <h2>Education</h2>
+    <ol class="pf-timeline">
+      {% for e in r.education %}
+      <li>
+        <strong>{{ e.degree }}</strong>
+        <small class="muted">{{ e.school }}{% if e.year %} · {{ e.year }}{% endif %}{% if e.score %} · {{ e.score }}{% endif %}</small>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

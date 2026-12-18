@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ResumeFolio{% endblock %} · Resume Builder &amp; Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">R</span>
+        <span>Resume<strong>Folio</strong></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle menu" data-nav-toggle>&#9776;</button>
+      <nav class="nav-links" data-nav>
+        {% if logged_in %}
+          <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">Dashboard</a>
+          <a href="{{ url_for('edit_resume') }}" class="{{ 'active' if request.endpoint == 'edit_resume' }}">Edit Resume</a>
+          <a href="{{ url_for('preview_resume') }}" class="{{ 'active' if request.endpoint == 'preview_resume' }}">Preview</a>
+          <a href="{{ url_for('portfolio', username=session['username']) }}" class="{{ 'active' if request.endpoint == 'portfolio' }}">Portfolio</a>
+          <span class="nav-user">{{ current_name }}</span>
+          <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a>
+          <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Get started</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack no-print">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" data-flash>
+              <span>{{ message }}</span>
+              <button type="button" class="alert-close" aria-label="Close" data-flash-close>&times;</button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container">ResumeFolio — Online Resume Builder and Portfolio System · DevOps Mini Project</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

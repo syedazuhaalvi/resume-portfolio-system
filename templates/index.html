@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Online Resume Builder &amp; Portfolio System</span>
+    <h1>Build your resume once. <span class="accent">Share your portfolio anywhere.</span></h1>
+    <p class="lead">
+      Fill in your details, pick a template, download a clean PDF resume —
+      and get a personal portfolio page with its own link to share with recruiters.
+    </p>
+    <div class="hero-actions">
+      {% if logged_in %}
+        <a href="{{ url_for('edit_resume') }}" class="btn btn-primary btn-lg">Edit my resume</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline btn-lg">My dashboard</a>
+      {% else %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Create free account</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline btn-lg">Log in</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-card card">
+    <div class="mock-resume">
+      <div class="mock-head">
+        <div class="mock-avatar">AS</div>
+        <div>
+          <strong>Ananya Sharma</strong>
+          <small>Computer Science Student · Bengaluru</small>
+        </div>
+      </div>
+      <div class="mock-label">Skills</div>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQL</span><span class="chip">Git</span><span class="chip">HTML/CSS</span>
+      </div>
+      <div class="mock-label">Projects</div>
+      <div class="mock-line"><strong>Library Management App</strong><small>Flask · SQLite</small></div>
+      <div class="mock-line"><strong>Weather Dashboard</strong><small>JavaScript · REST API</small></div>
+      <div class="mock-link">resumefolio/u/ananya</div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature card">
+    <div class="feature-icon">1</div>
+    <h3>Fill in your details</h3>
+    <p>Personal info, skills, education, experience and projects — add as many entries as you need.</p>
+  </div>
+  <div class="feature card">
+    <div class="feature-icon">2</div>
+    <h3>Pick a template</h3>
+    <p>Switch between Classic and Modern layouts and download your resume as a PDF.</p>
+  </div>
+  <div class="feature card">
+    <div class="feature-icon">3</div>
+    <h3>Share your portfolio</h3>
+    <p>Make your portfolio public and share one link that always shows your latest work.</p>
+  </div>
+</section>
+{% endblock %}
