@@ -12,7 +12,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 USERNAME_RE = re.compile(r"^[a-z0-9_-]{3,30}$")
-TEMPLATES = {"classic": "Classic", "modern": "Modern"}
+TEMPLATES = {"classic": "Classic", "modern": "Clean"}
 
 
 # --------------------------------------------------------------------------
@@ -29,6 +29,19 @@ def create_app(test_config=None):
     )
     if test_config:
         app.config.update(test_config)
+
+    @app.template_filter("points")
+    def points(text):
+        """Turn a description into bullet points: one per line, or one per sentence."""
+        lines = [l.strip(" -•\t") for l in (text or "").splitlines() if l.strip(" -•\t")]
+        if len(lines) == 1:
+            lines = [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", lines[0]) if s.strip()]
+        return lines
+
+    @app.template_filter("shorturl")
+    def shorturl(url):
+        url = re.sub(r"^https?://(www\.)?", "", url or "")
+        return url.rstrip("/")
 
     os.makedirs(os.path.dirname(app.config["DATABASE"]) or ".", exist_ok=True)
     init_db(app)
@@ -206,7 +219,7 @@ def register_routes(app):
                 )
                 # Every user gets one resume, pre-filled with their name and email.
                 execute("INSERT INTO resumes (user_id, full_name, email) VALUES (?, ?, ?)", (user_id, name, email))
-                flash("Account created. Please log in.", "success")
+                flash("Account created. Log in to start your resume.", "success")
                 return redirect(url_for("login"))
         return render_template("register.html", form=form)
 
@@ -223,7 +236,7 @@ def register_routes(app):
                 session["user_id"] = user["user_id"]
                 session["name"] = user["name"]
                 session["username"] = user["username"]
-                flash(f"Welcome back, {user['name']}!", "success")
+                flash("Welcome back.", "success")
                 return redirect(url_for("dashboard"))
             flash("Invalid email/username or password.", "danger")
         return render_template("login.html")

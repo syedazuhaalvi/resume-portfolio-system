@@ -29,7 +29,7 @@ Developer ──git push──▶ GitHub ──▶ GitHub Actions pipeline
                                     1. Checkout code
                                     2. Set up Python
                                     3. Install dependencies
-                                    4. Run pytest (18 tests)
+                                    4. Run pytest (19 tests)
                                     5. Start app + health check
                                          │ all green
                                          ▼
@@ -62,8 +62,10 @@ Developer ──git push──▶ GitHub ──▶ GitHub Actions pipeline
 
 - **Accounts:** register with name, username, email and password; log in with email *or* username; logout.
 - **Dashboard:** resume completeness percentage, counts of skills/projects/entries, portfolio link with copy button, tips for missing sections.
+- **Design:** glassmorphism interface (frosted translucent panels over a soft gradient background, CSS `backdrop-filter`), while the resume itself stays plain white paper.
 - **Resume editor:** personal details, summary with character counter, skills (live chip preview), and as many Education, Experience and Project entries as needed (add/remove with JavaScript).
-- **Templates:** Classic and Modern, switchable in the preview.
+- **Templates:** Classic (Cambria/Georgia serif) and Clean (Calibri/Arial), laid out like a standard Word resume, switchable in the preview.
+- **Bullet points:** each line (or sentence) of an experience or project description becomes a bullet point on the resume.
 - **PDF download:** "Download PDF" opens the browser's print dialog with print-only styling → *Save as PDF*.
 - **Portfolio page:** `/u/<username>` with intro, contact buttons, skills, project cards, experience and education timelines. Private by default; the owner can make it public.
 - **Security:** hashed passwords, login-protected pages, each user can only edit their own resume, CSRF token on every form, parameterized SQL queries, links restricted to `http(s)://` (prevents `javascript:` links).
@@ -94,7 +96,7 @@ resume-portfolio-system/
 │   ├── css/style.css          # All styling, incl. templates and print rules
 │   └── js/main.js             # Add/remove entries, validation, print, copy link
 ├── tests/
-│   └── test_app.py            # 18 automated tests
+│   └── test_app.py            # 19 automated tests
 └── docs/
     └── PRESENTATION_AND_VIVA.md
 ```
@@ -166,7 +168,7 @@ Stop the server with **Ctrl + C**.
 python -m pytest -v
 ```
 
-18 tests (each uses a fresh temporary database):
+19 tests (each uses a fresh temporary database):
 
 | Area | What is tested |
 |---|---|
@@ -244,7 +246,7 @@ Notes on the free plan: the service sleeps after about 15 minutes without visito
 | `ModuleNotFoundError: No module named 'flask'` | Activate the venv first, then `pip install -r requirements.txt`. |
 | Port 5000 already in use (macOS AirPlay) | Change `port=5000` to `port=5001` at the bottom of `app.py`. |
 | "Your form session expired" | Reload the page and submit again. |
-| Modern template prints without colour | In the print dialog, open *More settings* and tick **Background graphics**. |
+| Clean layout prints without the blue name colour | In the print dialog, open *More settings* and tick **Background graphics**. |
 | `gunicorn` doesn't run on Windows | Normal — use `python app.py` locally; Gunicorn is only used on GitHub Actions and Render (Linux). |
 | GitHub Actions run is red | Open the failed step's log; run `python -m pytest -v` locally to reproduce. |
 

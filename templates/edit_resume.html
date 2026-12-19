@@ -22,7 +22,7 @@
     <div class="field"><label>Company / Organisation</label><input type="text" name="exp_company[]" maxlength="150" value="{{ e.company }}" placeholder="XYZ Technologies"></div>
   </div>
   <div class="field"><label>Duration</label><input type="text" name="exp_duration[]" maxlength="50" value="{{ e.duration }}" placeholder="Jun 2026 – Aug 2026"></div>
-  <div class="field"><label>What did you do?</label><textarea name="exp_details[]" rows="3" maxlength="800" placeholder="Built responsive pages, fixed bugs, worked with Git...">{{ e.details }}</textarea></div>
+  <div class="field"><label>What did you do? <span class="counter">one point per line</span></label><textarea name="exp_details[]" rows="3" maxlength="800" placeholder="Built the login and signup pages&#10;Fixed layout bugs on mobile">{{ e.details }}</textarea></div>
   <button type="button" class="btn btn-danger-ghost btn-sm" data-remove>Remove</button>
 </div>
 {%- endmacro %}
@@ -30,11 +30,11 @@
 {% macro proj_row(p={}) -%}
 <div class="entry" data-entry>
   <div class="field-row">
-    <div class="field"><label>Project name</label><input type="text" name="proj_name[]" maxlength="120" value="{{ p.name }}" placeholder="Online Resume Builder"></div>
+    <div class="field"><label>Project name</label><input type="text" name="proj_name[]" maxlength="120" value="{{ p.name }}" placeholder="Library Management System"></div>
     <div class="field"><label>Technologies</label><input type="text" name="proj_tech[]" maxlength="150" value="{{ p.tech }}" placeholder="Flask, HTML, CSS"></div>
   </div>
   <div class="field"><label>Link (GitHub / live demo)</label><input type="text" name="proj_link[]" maxlength="300" value="{{ p.link }}" placeholder="https://github.com/you/project"></div>
-  <div class="field"><label>Description</label><textarea name="proj_description[]" rows="3" maxlength="800" placeholder="What it does and what you built">{{ p.description }}</textarea></div>
+  <div class="field"><label>Description <span class="counter">one point per line</span></label><textarea name="proj_description[]" rows="3" maxlength="800" placeholder="What it does&#10;What you built or learned">{{ p.description }}</textarea></div>
   <button type="button" class="btn btn-danger-ghost btn-sm" data-remove>Remove</button>
 </div>
 {%- endmacro %}
@@ -42,20 +42,20 @@
 {% block content %}
 <div class="page-head">
   <div>
-    <a class="back-link" href="{{ url_for('dashboard') }}">&larr; Back to dashboard</a>
+    
     <h1>Edit your resume</h1>
-    <p class="muted">Empty entries are ignored. Click <strong>Save</strong> any time.</p>
+    <p class="muted">Blank entries are skipped. Save whenever you like.</p>
   </div>
 </div>
 
 <form method="post" class="editor" novalidate data-validate>
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
-  <section class="card form-card">
+  <section class="glass form-card">
     <h2>Personal details</h2>
     <div class="field-row">
       <div class="field"><label for="full_name">Full name</label><input type="text" id="full_name" name="full_name" required minlength="2" maxlength="100" value="{{ r.full_name }}"></div>
-      <div class="field"><label for="job_title">Headline / Job title</label><input type="text" id="job_title" name="job_title" maxlength="100" value="{{ r.job_title }}" placeholder="Computer Science Student"></div>
+      <div class="field"><label for="job_title">Headline</label><input type="text" id="job_title" name="job_title" maxlength="100" value="{{ r.job_title }}" placeholder="Final-year CSE student"></div>
     </div>
     <div class="field-row three">
       <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" maxlength="150" value="{{ r.email }}"></div>
@@ -63,8 +63,8 @@
       <div class="field"><label for="location">Location</label><input type="text" id="location" name="location" maxlength="100" value="{{ r.location }}" placeholder="Bengaluru, India"></div>
     </div>
     <div class="field">
-      <label for="summary">Professional summary <span class="counter" data-counter-for="summary"></span></label>
-      <textarea id="summary" name="summary" rows="4" maxlength="1500" placeholder="2–3 sentences about who you are and what you are looking for.">{{ r.summary }}</textarea>
+      <label for="summary">Profile <span class="counter" data-counter-for="summary"></span></label>
+      <textarea id="summary" name="summary" rows="4" maxlength="1500" placeholder="Two or three lines about you and the role you want.">{{ r.summary }}</textarea>
     </div>
     <div class="field-row three">
       <div class="field"><label for="linkedin">LinkedIn</label><input type="text" id="linkedin" name="linkedin" maxlength="300" value="{{ r.linkedin }}" placeholder="linkedin.com/in/you"></div>
@@ -73,38 +73,38 @@
     </div>
   </section>
 
-  <section class="card form-card">
+  <section class="glass form-card">
     <h2>Skills</h2>
     <div class="field">
-      <label for="skills">Separate skills with commas</label>
+      <label for="skills">Skills, separated by commas</label>
       <input type="text" id="skills" name="skills" value="{{ r.skills|join(', ') }}" placeholder="Python, Flask, HTML, CSS, JavaScript, Git, SQL" data-skills-input>
     </div>
     <div class="chips" data-skills-preview></div>
   </section>
 
-  <section class="card form-card">
-    <div class="section-head"><h2>Education</h2><button type="button" class="btn btn-outline btn-sm" data-add="edu">+ Add education</button></div>
+  <section class="glass form-card">
+    <div class="section-head"><h2>Education</h2><button type="button" class="btn btn-glass btn-sm" data-add="edu">Add education</button></div>
     <div data-list="edu">
       {% for e in r.education %}{{ edu_row(e) }}{% else %}{{ edu_row() }}{% endfor %}
     </div>
   </section>
 
-  <section class="card form-card">
-    <div class="section-head"><h2>Experience <span class="muted small">(internships, jobs, volunteering — optional)</span></h2><button type="button" class="btn btn-outline btn-sm" data-add="exp">+ Add experience</button></div>
+  <section class="glass form-card">
+    <div class="section-head"><h2>Experience <span class="muted small">optional</span></h2><button type="button" class="btn btn-glass btn-sm" data-add="exp">Add experience</button></div>
     <div data-list="exp">
       {% for e in r.experience %}{{ exp_row(e) }}{% endfor %}
     </div>
   </section>
 
-  <section class="card form-card">
-    <div class="section-head"><h2>Projects</h2><button type="button" class="btn btn-outline btn-sm" data-add="proj">+ Add project</button></div>
+  <section class="glass form-card">
+    <div class="section-head"><h2>Projects</h2><button type="button" class="btn btn-glass btn-sm" data-add="proj">Add project</button></div>
     <div data-list="proj">
       {% for p in r.projects %}{{ proj_row(p) }}{% else %}{{ proj_row() }}{% endfor %}
     </div>
   </section>
 
-  <section class="card form-card">
-    <h2>Template &amp; sharing</h2>
+  <section class="glass form-card" id="sharing">
+    <h2>Layout &amp; sharing</h2>
     <div class="template-pick">
       {% for key, label in templates.items() %}
         <label class="template-option">
@@ -116,13 +116,13 @@
     </div>
     <label class="switch">
       <input type="checkbox" name="is_public" value="1" {{ 'checked' if r.is_public }}>
-      <span>Make my portfolio public (anyone with the link can view it)</span>
+      <span>Make my portfolio page public</span>
     </label>
   </section>
 
   <div class="sticky-actions">
-    <button type="submit" name="action" value="save" class="btn btn-outline">Save</button>
-    <button type="submit" name="action" value="preview" class="btn btn-primary">Save &amp; preview</button>
+    <button type="submit" name="action" value="save" class="btn btn-glass">Save</button>
+    <button type="submit" name="action" value="preview" class="btn btn-dark">Save &amp; view resume</button>
   </div>
 </form>
 

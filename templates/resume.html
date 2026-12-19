@@ -1,22 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Resume Preview{% endblock %}
+{% block title %}My resume{% endblock %}
 {% block body_class %}print-page{% endblock %}
 {% block content %}
-<div class="page-head no-print">
-  <div>
-    <a class="back-link" href="{{ url_for('edit_resume') }}">&larr; Back to editor</a>
-    <h1>Resume preview</h1>
-    <p class="muted">Click <strong>Download PDF</strong>, then choose <em>Save as PDF</em> as the printer.</p>
+<div class="toolbar glass no-print">
+  <a class="back-link" href="{{ url_for('edit_resume') }}">&larr; Edit</a>
+  <div class="segmented" role="group" aria-label="Layout">
+    {% for key, label in templates.items() %}
+      <a href="{{ url_for('preview_resume', template=key) }}" class="{{ 'active' if r.template == key }}">{{ label }}</a>
+    {% endfor %}
   </div>
-  <div class="btn-row">
-    <div class="segmented">
-      {% for key, label in templates.items() %}
-        <a href="{{ url_for('preview_resume', template=key) }}" class="{{ 'active' if r.template == key }}">{{ label }}</a>
-      {% endfor %}
-    </div>
-    <button type="button" class="btn btn-primary" data-print>Download PDF</button>
-  </div>
+  <button type="button" class="btn btn-dark btn-sm" data-print>Download PDF</button>
 </div>
+<p class="muted small center no-print">In the print window, choose <strong>Save as PDF</strong>. For the Clean layout, keep “Background graphics” on.</p>
 
 {% include "_resume_sheet.html" %}
 {% endblock %}

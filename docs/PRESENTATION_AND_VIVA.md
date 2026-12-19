@@ -26,27 +26,27 @@ HTML, CSS, JavaScript · Python Flask · SQLite · Git & GitHub · GitHub Action
 1. Authentication (register, login, logout)
 2. Dashboard (completeness, stats, portfolio link)
 3. Resume builder (details, skills, education, experience, projects)
-4. Preview & PDF (Classic / Modern templates)
+4. Preview & PDF (Classic / Clean templates)
 5. Portfolio page (public / private)
 
 **Slide 7 – Database Design**
 `users` (user_id, name, username, email, password_hash) 1 — 1 `resumes` (personal fields, skills/education/experience/projects as JSON, template, is_public).
 
 **Slide 8 – DevOps Implementation**
-Git commit history · GitHub repository · `.github/workflows/ci.yml` with 5 steps · 18 automated tests · auto-deploy to Render.
+Git commit history · GitHub repository · `.github/workflows/ci.yml` with 5 steps · 19 automated tests · auto-deploy to Render.
 
 **Slide 9 – Screenshots / Live Demo**
-Home, register, editor, Classic and Modern resume, downloaded PDF, portfolio page, GitHub Actions green run, commit history.
+Home, register, editor, Classic and Clean resume, downloaded PDF, portfolio page, GitHub Actions green run, commit history.
 
 **Slide 10 – Conclusion & Future Scope**
 A working, tested and continuously integrated application. Future: photo upload, more templates, persistent cloud database, custom themes.
 
 ### Suggested demo order (5 minutes)
 1. Show the GitHub repository and `git log --oneline` / commit history.
-2. Open the **Actions** tab → latest run → all steps green, open the test step log (18 passed).
+2. Open the **Actions** tab → latest run → all steps green, open the test step log (19 passed).
 3. Run the app (`python app.py` or the Render URL).
 4. Register → log in → fill the resume → Save & preview.
-5. Switch Classic ↔ Modern → Download PDF.
+5. Switch Classic ↔ Clean → Download PDF.
 6. Make portfolio public → open `/u/<username>` in a private/incognito window.
 7. Live CI demo (optional): change a small text, `git commit` + `git push`, show the new pipeline run starting.
 
@@ -100,7 +100,10 @@ SQLite is built into Python, needs no server or setup and stores data in one fil
 The preview page has print-only CSS (`@media print`) that hides everything except the resume and sets A4 size. "Download PDF" calls `window.print()` and the user chooses "Save as PDF". No extra library is needed.
 
 **16. How do the two templates work?**
-Both use the same HTML; the sheet gets a class `tpl-classic` or `tpl-modern`, and CSS changes the layout, colours and skill styles.
+Both use the same HTML; the sheet gets a class `tpl-classic` or `tpl-modern` (shown as "Clean"), and CSS changes the font, header alignment and heading style. They use standard resume fonts (Cambria, Calibri) so the PDF looks like a normal Word resume.
+
+**16a. What is glassmorphism and how did you implement it?**
+A UI style with frosted, semi-transparent panels over a colourful background. It is done in CSS with a translucent `rgba` background, a light border and `backdrop-filter: blur()` on each panel, over soft blurred colour shapes behind the page.
 
 **17. How are passwords stored?**
 As salted hashes using Werkzeug's `generate_password_hash`; login uses `check_password_hash`. The original password is never stored.

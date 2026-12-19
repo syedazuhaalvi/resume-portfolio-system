@@ -3,58 +3,55 @@
 {% block content %}
 <section class="hero">
   <div class="hero-text">
-    <span class="eyebrow">Online Resume Builder &amp; Portfolio System</span>
-    <h1>Build your resume once. <span class="accent">Share your portfolio anywhere.</span></h1>
+    <h1>A resume you can actually send.</h1>
     <p class="lead">
-      Fill in your details, pick a template, download a clean PDF resume —
-      and get a personal portfolio page with its own link to share with recruiters.
+      Fill in your details once. Download a clean PDF for applications, or share a
+      simple portfolio page with recruiters using one link.
     </p>
     <div class="hero-actions">
       {% if logged_in %}
-        <a href="{{ url_for('edit_resume') }}" class="btn btn-primary btn-lg">Edit my resume</a>
-        <a href="{{ url_for('dashboard') }}" class="btn btn-outline btn-lg">My dashboard</a>
+        <a href="{{ url_for('edit_resume') }}" class="btn btn-dark btn-lg">Continue editing</a>
+        <a href="{{ url_for('preview_resume') }}" class="btn btn-glass btn-lg">See my resume</a>
       {% else %}
-        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Create free account</a>
-        <a href="{{ url_for('login') }}" class="btn btn-outline btn-lg">Log in</a>
+        <a href="{{ url_for('register') }}" class="btn btn-dark btn-lg">Start your resume</a>
+        <a href="{{ url_for('login') }}" class="btn btn-glass btn-lg">I have an account</a>
       {% endif %}
     </div>
   </div>
-  <div class="hero-card card">
-    <div class="mock-resume">
-      <div class="mock-head">
-        <div class="mock-avatar">AS</div>
-        <div>
-          <strong>Ananya Sharma</strong>
-          <small>Computer Science Student · Bengaluru</small>
-        </div>
-      </div>
-      <div class="mock-label">Skills</div>
-      <div class="chips">
-        <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQL</span><span class="chip">Git</span><span class="chip">HTML/CSS</span>
-      </div>
-      <div class="mock-label">Projects</div>
-      <div class="mock-line"><strong>Library Management App</strong><small>Flask · SQLite</small></div>
-      <div class="mock-line"><strong>Weather Dashboard</strong><small>JavaScript · REST API</small></div>
-      <div class="mock-link">resumefolio/u/ananya</div>
+
+  <div class="hero-paper" aria-hidden="true">
+    <div class="paper">
+      <div class="p-name"></div>
+      <div class="p-line short center"></div>
+      <div class="p-head"></div>
+      <div class="p-line"></div><div class="p-line"></div><div class="p-line mid"></div>
+      <div class="p-head"></div>
+      <div class="p-line"></div><div class="p-line mid"></div>
+      <div class="p-head"></div>
+      <div class="p-line"></div><div class="p-line"></div><div class="p-line short"></div>
+    </div>
+    <div class="glass hero-note">
+      <strong>Two layouts</strong>
+      <span>Classic serif or clean sans-serif. Switch any time.</span>
     </div>
   </div>
 </section>
 
-<section class="features">
-  <div class="feature card">
-    <div class="feature-icon">1</div>
-    <h3>Fill in your details</h3>
-    <p>Personal info, skills, education, experience and projects — add as many entries as you need.</p>
+<section class="how glass">
+  <div>
+    <span class="how-num">01</span>
+    <h3>Add your details</h3>
+    <p>Education, skills, internships and projects. Add or remove entries as you go.</p>
   </div>
-  <div class="feature card">
-    <div class="feature-icon">2</div>
-    <h3>Pick a template</h3>
-    <p>Switch between Classic and Modern layouts and download your resume as a PDF.</p>
+  <div>
+    <span class="how-num">02</span>
+    <h3>Download the PDF</h3>
+    <p>One page, A4, ready for placement drives and job portals.</p>
   </div>
-  <div class="feature card">
-    <div class="feature-icon">3</div>
+  <div>
+    <span class="how-num">03</span>
     <h3>Share your portfolio</h3>
-    <p>Make your portfolio public and share one link that always shows your latest work.</p>
+    <p>Turn on your public page and send the link. It updates when you edit.</p>
   </div>
 </section>
 {% endblock %}

@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Error {{ code }}{% endblock %}
 {% block content %}
-<div class="empty card error-page">
-  <h1 class="error-code">{{ code }}</h1>
-  <p>{{ message }}</p>
-  <a href="{{ url_for('index') }}" class="btn btn-primary">Go to home page</a>
+<div class="auth glass center">
+  <h1>{{ 'Page not found' if code == 404 else 'Something went wrong' }}</h1>
+  <p class="muted">{{ message }}</p>
+  <a href="{{ url_for('index') }}" class="btn btn-dark">Back to home</a>
 </div>
 {% endblock %}

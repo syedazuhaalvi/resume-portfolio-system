@@ -128,7 +128,7 @@ def test_empty_rows_are_ignored(client):
     save_resume(client)
     res = client.get("/dashboard")
     # one education row saved, the empty second row skipped
-    assert b"Resume complete" in res.data
+    assert b"filled in" in res.data
 
 
 def test_switch_template_in_preview(client):
@@ -196,3 +196,14 @@ def test_users_only_edit_their_own_resume(client):
     login(client)
     res = client.get("/resume/preview")
     assert b"Rahul" not in res.data
+
+
+def test_descriptions_become_bullet_points(client):
+    register(client)
+    login(client)
+    save_resume(client, **{"exp_role[]": ["Web Development Intern"], "exp_company[]": ["ZZZ Technology"],
+                           "exp_duration[]": ["Jun 2026 - Sep 2026"],
+                           "exp_details[]": ["Built the dashboard\nFixed mobile layout bugs"]})
+    res = client.get("/resume/preview")
+    assert b"<li>Built the dashboard</li>" in res.data
+    assert b"<li>Fixed mobile layout bugs</li>" in res.data
